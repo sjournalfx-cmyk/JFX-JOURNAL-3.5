@@ -1,0 +1,267 @@
+
+{
+  "entities": {
+    "TradeLog": {
+      "title": "TradeLog",
+      "type": "object",
+      "description": "Represents a log of a Forex trade.",
+      "properties": {
+        "currencyPair": {
+          "type": "string",
+          "description": "The currency pair traded (e.g., EUR/USD)."
+        },
+        "entryPrice": {
+          "type": "number",
+          "description": "The price at which the trade was entered."
+        },
+        "exitPrice": {
+          "type": "number",
+          "description": "The price at which the trade was exited."
+        },
+        "dateTime": {
+          "type": "string",
+          "description": "The date the trade was executed.",
+          "format": "date-time"
+        },
+        "detailedNotes": {
+          "type": "string",
+          "description": "Any notes or comments about the trade."
+        },
+        "entryComment": {
+            "type": "string",
+            "description": "Comment on trade entry."
+        },
+        "exitComment": {
+            "type": "string",
+            "description": "Comment on trade exit."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the trade was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the trade was last updated."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who created the trade."
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["long", "short"]
+        },
+        "stopLoss": { "type": "number" },
+        "takeProfit": { "type": "number" },
+        "positionSize": { "type": "number" },
+        "outcome": { "type": "string", "enum": ["win", "loss", "breakeven"] },
+        "pnl": { "type": "number" },
+        "tradingStrategy": { "type": "string" },
+        "starRating": { "type": "number" },
+        "mindset": { "type": "string" },
+        "adherence": { "type": "string" },
+        "deviationExplanation": { "type": "string" },
+        "mediaUrls": { "type": "array", "items": { "type": "string" } },
+        "beforeScreenshotUrl": { "type": "string", "format": "uri" },
+        "afterScreenshotUrl": { "type": "string", "format": "uri" }
+      },
+      "required": [
+        "currencyPair",
+        "entryPrice",
+        "exitPrice",
+        "dateTime",
+        "userId",
+        "direction",
+        "positionSize",
+        "outcome",
+        "mindset",
+        "adherence"
+      ]
+    },
+    "UserProfile": {
+        "title": "UserProfile",
+        "type": "object",
+        "description": "Stores user profile information.",
+        "properties": {
+            "userId": {
+                "type": "string",
+                "description": "The UID of the user."
+            },
+            "fullName": {
+                "type": "string"
+            },
+            "country": {
+                "type": "string",
+                "description": "The user's country."
+            },
+            "accountBalance": {
+                "type": "number"
+            },
+            "currency": {
+                "type": "string"
+            },
+            "plan": {
+              "type": "string",
+              "enum": ["free", "pro", "premium"],
+              "description": "The user's subscription plan."
+            },
+            "preferences": {
+                "type": "object",
+                "properties": {
+                    "tradeAlerts": { "type": "boolean" },
+                    "weeklySummary": { "type": "boolean" },
+                    "aiInsights": { "type": "boolean" }
+                }
+            },
+            "aiCredits": {
+                "type": "number",
+                "description": "Remaining AI credits for the user."
+            },
+            "aiCreditsLastRefill": {
+                "type": "string",
+                "format": "date-time",
+                "description": "The last time AI credits were refilled."
+            },
+            "totalTrades": {
+                "type": "number",
+                "description": "The total number of trades for the user."
+            },
+            "winRate": {
+                "type": "number",
+                "description": "The win rate of the user."
+            },
+            "lastLogin": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Timestamp of the user's last login."
+            }
+        },
+        "required": ["userId"]
+    },
+    "Goal": {
+        "title": "Goal",
+        "type": "object",
+        "properties": {
+            "userId": { "type": "string" },
+            "name": { "type": "string" },
+            "target": { "type": "string" },
+            "status": { "type": "string" },
+            "progress": { "type": "number" }
+        },
+        "required": ["userId", "name", "target", "status", "progress"]
+    },
+    "Note": {
+        "title": "Note",
+        "type": "object",
+        "properties": {
+            "userId": { "type": "string" },
+            "title": { "type": "string" },
+            "content": { "type": "string" },
+            "preview": { "type": "string" },
+            "isActive": { "type": "boolean" }
+        },
+        "required": ["userId", "title", "content"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "type": "object",
+      "description": "Represents a notification for a user.",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["motivational", "coaching", "discipline", "system"] },
+        "icon": { "type": "string" },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "description", "category", "isRead"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "type": "object",
+      "description": "Represents an app-wide announcement or update.",
+      "properties": {
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "publishDate": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "status", "publishDate"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "type": "object",
+      "description": "Represents user-submitted feedback or bug reports.",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string", "format": "email" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["bug", "suggestion", "other"] },
+        "status": { "type": "string", "enum": ["pending", "resolved", "ignored"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "type", "title", "description", "status"]
+    },
+    "FeatureUsage": {
+      "title": "FeatureUsage",
+      "type": "object",
+      "description": "Represents a user interaction with a specific feature.",
+      "properties": {
+        "userId": { "type": "string" },
+        "feature": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "feature", "timestamp"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "/users/{userId}": {
+        "schema": {
+            "$ref": "#/entities/UserProfile"
+        },
+        "description": "Stores user profile information."
+    },
+    "/users/{userId}/trades/{tradeId}": {
+      "schema": {
+        "$ref": "#/entities/TradeLog"
+      },
+      "description": "Stores trade logs for each user."
+    },
+    "/users/{userId}/goals/{goalId}": {
+        "schema": { "$ref": "#/entities/Goal" },
+        "description": "Stores user goals."
+    },
+    "/users/{userId}/notes/{noteId}": {
+        "schema": { "$ref": "#/entities/Note" },
+        "description": "Stores user notes and rules."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+        "schema": { "$ref": "#/entities/Notification" },
+        "description": "Stores user notifications."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "App-wide announcements."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/Feedback" },
+      "description": "User-submitted feedback and bug reports."
+    },
+    "/feature_usage/{usageId}": {
+        "schema": { "$ref": "#/entities/FeatureUsage" },
+        "description": "Logs user interactions with application features."
+    }
+  }
+}

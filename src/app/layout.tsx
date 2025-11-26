@@ -1,11 +1,24 @@
-import type {Metadata} from 'next';
+
+import type { Metadata } from 'next';
+import { FirebaseClientProvider } from '@/firebase/client-provider';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { Inter } from 'next/font/google';
+import { cn } from '@/lib/utils';
+import ErrorBoundary from '@/components/ErrorBoundary';
+import { PostHogProvider } from '@/lib/posthog';
+import { Dialog } from '@/components/ui/dialog';
 
 export const metadata: Metadata = {
-  title: 'Document Agent',
-  description: 'A focused writing environment for modern content creation.',
+  title: 'JournalFX 2.0',
+  description: 'A smart Forex trading journal.',
 };
+
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+});
 
 export default function RootLayout({
   children,
@@ -15,13 +28,27 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Literata:wght@400;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+        />
       </head>
-      <body className="font-body antialiased">
-        {children}
-        <Toaster />
+      <body
+        className={cn(
+          'antialiased bg-background font-sans',
+          inter.variable
+        )}
+      >
+        <Dialog>
+          <ErrorBoundary>
+            <FirebaseClientProvider>
+              <PostHogProvider>
+                <main>{children}</main>
+              </PostHogProvider>
+              <Toaster />
+            </FirebaseClientProvider>
+          </ErrorBoundary>
+        </Dialog>
       </body>
     </html>
   );
