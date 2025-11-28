@@ -4,9 +4,9 @@
 import { create } from 'zustand';
 import React, { useEffect, useReducer } from 'react';
 import { useFirebase } from '../firebase/provider';
-import { UserProfile, Trade, AppNotification, Goal, Note } from '../lib/types';
+import { UserProfile, Trade, AppNotification, Note } from '../lib/types';
 import { onSnapshot, collection, query, doc, Unsubscribe, DocumentSnapshot, QuerySnapshot, QueryDocumentSnapshot, orderBy } from 'firebase/firestore';
-import { tradeConverter, userProfileConverter, noteConverter, goalConverter } from '../lib/firebase/converters';
+import { tradeConverter, userProfileConverter, noteConverter } from '../lib/firebase/converters';
 import { getUserNotificationsQuery } from '../lib/firebase/notification-service';
 import { useUserDataStore } from './useUserDataStore';
 
@@ -19,7 +19,6 @@ export const UserDataProvider = ({ children }: { children: React.ReactNode }) =>
   const [loadingStates, dispatchLoading] = useReducer(loadingReducer, {
       profile: true,
       trades: true,
-      goals: true,
       notes: true,
       notifications: true,
   });
@@ -35,7 +34,6 @@ export const UserDataProvider = ({ children }: { children: React.ReactNode }) =>
         isLoading: false, 
         profile: null, 
         trades: [], 
-        goals: [], 
         notes: [], 
         notifications: [] 
       });
@@ -84,13 +82,6 @@ export const UserDataProvider = ({ children }: { children: React.ReactNode }) =>
         'trades',
         query(collection(firestore, 'users', user.uid, 'trades'), orderBy('dateTime', 'desc')).withConverter(tradeConverter),
         (data) => useUserDataStore.setState({ trades: data })
-    );
-
-    // Goals
-    setupListener(
-        'goals',
-        query(collection(firestore, 'users', user.uid, 'goals')).withConverter(goalConverter),
-        (data) => useUserDataStore.setState({ goals: data })
     );
 
     // Notes

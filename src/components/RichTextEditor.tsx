@@ -8,7 +8,7 @@ import TaskItem from '@tiptap/extension-task-item';
 import TaskList from '@tiptap/extension-task-list';
 import { TextStyle } from '@tiptap/extension-text-style'; // Change made here
 import { Color } from '@tiptap/extension-color';
-import Underline from '@tiptap/extension-underline'; // Import Underline extension
+import UnderlineExtension from '@tiptap/extension-underline'; // Import Underline extension
 import {
   Bold,
   Italic,
@@ -22,7 +22,8 @@ import {
   Undo,
   Redo,
   Palette,
-  Pilcrow
+  Pilcrow,
+  Underline,
 } from 'lucide-react';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils'; // Assuming cn utility is available
@@ -59,7 +60,7 @@ const RichTextEditor: React.FC<RichTextEditorProps> = ({ initialContent, onConte
       }),
       TextStyle,
       Color,
-      Underline, // Add Underline extension
+      UnderlineExtension, // Add Underline extension
     ],
     content: initialContent,
     onUpdate: ({ editor }) => {

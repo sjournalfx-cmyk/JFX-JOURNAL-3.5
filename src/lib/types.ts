@@ -3,37 +3,27 @@ import { z } from 'zod';
 
 export interface Trade {
   id: string;
-  userId: string;
-  currencyPair: string;
-  dateTime: Date | any;
-  direction: 'long' | 'short';
+  pair: string;
+  date: string;
+  time: string;
+  session: string;
+  direction: 'Long' | 'Short';
   entryPrice: number;
-  exitPrice: number;
-  stopLoss?: number;
-  takeProfit?: number;
-  outcome: 'win' | 'loss' | 'breakeven';
+  exitPrice?: number;
+  stopLoss: number;
+  takeProfit: number;
+  lots: number;
+  result: 'Win' | 'Loss' | 'BE' | 'Pending';
   pnl: number;
-  mindset: 'confident' | 'hesitant' | 'anxious' | 'fomo' | 'neutral';
-  adherence: 'exact' | 'minor' | 'major' | 'none';
-  starRating: number;
-  positionSize: number;
-  tradingStrategy?: string;
-  detailedNotes?: string;
-  entryComment?: string;
-  exitComment?: string;
-  deviationExplanation?: string;
-  mediaUrls: string[];
+  rr: number;
+  rating: number;
   tags: string[];
-  linkedRules: string[];
-  voiceMemoUrl?: string | null;
-  beforeScreenshotUrl?: string | null;
-  afterScreenshotUrl?: string | null;
-  createdAt: any;
-  updatedAt: any;
-  riskPercentage?: number; 
-  isHighImpactNews?: boolean;
-  holdingPeriodDays?: number;
+  notes?: string; 
+  emotions?: string[];
+  planAdherence?: 'Followed Exactly' | 'Minor Deviation' | 'Major Deviation' | 'No Plan';
   tradingMistake?: string;
+  mindset?: string;
+  exitComment?: string;
 }
 
 export interface UserProfile {
@@ -58,25 +48,16 @@ export interface UserProfile {
   achievements?: UserAchievements;
   lastLogin?: any;
   plan?: 'free' | 'pro' | 'premium';
+  preferences?: {
+    theme?: ThemeType;
+    fontSize?: number;
+  };
   [key: string]: any;
 }
 
-export interface Goal {
-  id: string;
-  userId: string;
-  name: string;
-  target: string;
-  status: 'active' | 'completed' | 'paused';
-  progress?: number;
-  currentValue?: number;
-  startDate?: Date;
-  endDate?: Date;
-  timeframe?: string;
-  linkedStrategy?: string;
-  notifiedMilestones?: number[];
-  createdAt: any;
-  updatedAt: any;
-}
+export type ThemeType = 'light' | 'dark' | 'solar-flare' | 'ocean-deep' | 'high-contrast';
+
+
 
 export interface Note {
   id: string;
@@ -257,6 +238,13 @@ export interface FeatureUsage {
     timestamp: any;
 }
 
+export interface DailyBias {
+  date: string; // YYYY-MM-DD
+  bias: 'Bullish' | 'Bearish' | 'Neutral';
+  notes?: string;
+  actualOutcome?: 'Aligned' | 'Against' | 'Mixed';
+}
+
 
 // Zod schemas
 export const tradeSchema = z.object({
@@ -288,21 +276,9 @@ export const tradeSchema = z.object({
   isHighImpactNews: z.boolean().optional(),
   holdingPeriodDays: z.number().optional(),
   tradingMistake: z.string().optional(),
+  tradingSession: z.enum(['London', 'New York', 'Tokyo', 'Sydney']).optional(),
 });
 
-export const goalSchema = z.object({
-  userId: z.string(),
-  name: z.string().min(1, 'Name is required'),
-  target: z.string(),
-  status: z.enum(['active', 'completed', 'paused']),
-  progress: z.number().min(0).max(100),
-  currentValue: z.number().optional(),
-  startDate: z.date().optional(),
-  endDate: z.date().optional(),
-  timeframe: z.string().optional(),
-  linkedStrategy: z.string().optional(),
-  notifiedMilestones: z.array(z.number()).optional(),
-});
 
 export const noteSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -345,3 +321,34 @@ export const feedbackSchema = z.object({
 
 export type AnnouncementType = z.infer<typeof announcementSchema>;
 export type FeedbackType = z.infer<typeof feedbackSchema>;
+
+export type GoalType = 'Financial' | 'Process' | 'Skill' | 'Risk' | 'Milestone';
+export type MetricType = 'currency' | 'percentage' | 'count' | 'boolean';
+
+export interface GoalMilestone {
+  id: string;
+  title: string;
+  targetValue: number;
+  isAchieved: boolean;
+  dateAchieved?: string;
+}
+
+export interface Goal {
+  id: string;
+  title: string;
+  description?: string;
+  type: GoalType;
+  metric: MetricType;
+  targetValue: number;
+  startValue: number;
+  startDate: string;
+  endDate: string;
+  autoTrackRule?: {
+    type: 'pnl' | 'win_rate' | 'trade_count' | 'drawdown';
+    filterTag?: string; // e.g., "Strategy A"
+  };
+  manualProgress?: number; // For manual goals
+  milestones: GoalMilestone[];
+  status: 'active' | 'completed' | 'failed' | 'paused';
+  createdAt: string;
+}

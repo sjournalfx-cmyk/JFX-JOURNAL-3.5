@@ -19,7 +19,7 @@ import {
   Firestore,
   onSnapshot,
 } from 'firebase/firestore';
-import { accountEventSchema, userProfileSchema, UserProfile, Trade, Goal, Note, AccountEvent, AnnotationData } from '@/lib/types';
+import { accountEventSchema, userProfileSchema, UserProfile, Trade, Note, AccountEvent, AnnotationData } from '@/lib/types';
 import { FirebaseError } from 'firebase/app';
 
 

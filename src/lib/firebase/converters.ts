@@ -1,5 +1,5 @@
 import { FirestoreDataConverter, DocumentData, QueryDocumentSnapshot, Timestamp, serverTimestamp } from 'firebase/firestore';
-import { UserProfile, Trade, Goal, Note, TableData } from '@/lib/types';
+import { UserProfile, Trade, Note, TableData } from '@/lib/types';
 
 const toDate = (timestamp: any): Date | undefined => {
     if (timestamp instanceof Timestamp) {
@@ -64,23 +64,6 @@ export const tradeConverter: FirestoreDataConverter<Trade> = {
   },
 };
 
-export const goalConverter: FirestoreDataConverter<Goal> = {
-  toFirestore(goal: Goal): DocumentData {
-    const { id, ...data } = goal;
-    return data;
-  },
-  fromFirestore(snapshot: QueryDocumentSnapshot, options): Goal {
-    const data = snapshot.data(options);
-    return {
-        ...data,
-        id: snapshot.id,
-        startDate: toDate(data.startDate),
-        endDate: toDate(data.endDate),
-        createdAt: toDate(data.createdAt),
-        updatedAt: toDate(data.updatedAt),
-    } as Goal;
-  },
-};
 
 export const noteConverter: FirestoreDataConverter<Note> = {
     toFirestore(note: Note): DocumentData {

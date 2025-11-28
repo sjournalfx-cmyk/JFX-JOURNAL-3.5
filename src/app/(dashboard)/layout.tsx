@@ -5,24 +5,20 @@ import React, { useMemo, useEffect, useState } from 'react';
 import Header from '@/components/layout/header';
 import { useRouter, usePathname } from 'next/navigation';
 import { ReloadIcon } from '@radix-ui/react-icons';
-import { UserProfile, Trade, AccountEvent, AppNotification } from '@/lib/types';
-import { useToast } from '@/hooks/use-toast';
-import { InitialSetup } from '@/components/initial-setup';
-import { logout } from '@/lib/firebase/auth-service';
-import { auth } from '@/lib/firebase/config';
-import { addInitialAccountEvent } from '@/lib/firebase/firestore-service';
-import { getUserProfileDocRef, getUserTradesQuery, updateUserProfile } from '@/lib/firebase/trading-service';
-import { getUserNotificationsQuery } from '@/lib/firebase/notification-service';
-import { useFirebase, useDoc, useCollection, useMemoFirebase } from '@/firebase/provider';
-import ExpandableSidebar from '@/components/layout/expandable-sidebar';
-import { cn } from '@/lib/utils';
-import { ThemeType } from '@/components/ThemeSelector';
+import { UserProfile, Trade, AccountEvent, AppNotification, ThemeType } from '@/lib/types';
 import { doc, updateDoc } from 'firebase/firestore';
 import TutorialModal from '@/components/TutorialModal';
 import { tutorials, Tutorial } from '@/lib/tutorials';
 import Dock from '@/components/layout/Dock';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { UserDataProvider, useUserDataStore } from '@/store/UserDataProvider';
+import { useToast } from '@/hooks/use-toast';
+import { useFirebase } from '@/firebase';
+import { InitialSetup } from '@/components/initial-setup';
+import { addInitialAccountEvent } from '@/lib/firebase/firestore-service';
+import { logout } from '@/lib/firebase/auth-service';
+import { cn } from '@/lib/utils';
+import ExpandableSidebar from '@/components/layout/expandable-sidebar';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -40,7 +36,7 @@ function DashboardLayoutContent({ children }: DashboardLayoutProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { toast } = useToast();
-  const { user, firestore, isLoading: userLoading } = useFirebase();
+  const { user, firestore, auth, isLoading: userLoading } = useFirebase();
 
   const [showInitialSetup, setShowInitialSetup] = useState(false);
   const [isSubmittingSetup, setIsSubmittingSetup] = useState(false);

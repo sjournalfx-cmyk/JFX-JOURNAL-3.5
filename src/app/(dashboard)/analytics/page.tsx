@@ -2,7 +2,7 @@
 'use client';
 
 import CustomizableAnalyticsDashboard from '@/components/analytics/CustomizableAnalyticsDashboard';
-import React from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -17,7 +17,7 @@ import { ExclamationTriangleIcon } from '@radix-ui/react-icons';
 import { getWeeklyPnlAndDrawdown } from '@/lib/trading-utils';
 import { useIsMobile } from '@/hooks/use-mobile';
 import MobileAnalyticsDashboard from '@/components/analytics/MobileAnalyticsDashboard';
-
+import { DailyBias } from '@/lib/types';
 
 export default function AnalyticsPage() {
   const { profile, isLoading: isUserLoading } = useUserDataStore();
@@ -34,12 +34,23 @@ export default function AnalyticsPage() {
   } = useAnalyticsData();
   const { metrics } = useUserStatsStore();
   const isMobile = useIsMobile();
+  const [dailyBias, setDailyBias] = useState<DailyBias[]>([]);
 
   const isLoading = isUserLoading || isAnalyticsLoading;
 
   if (isLoading) {
     return <AnalyticsSkeleton />;
   }
+
+  const handleUpdateBias = (newBias: DailyBias) => {
+      setDailyBias(prev => {
+          const exists = prev.find(b => b.date === newBias.date);
+          if (exists) {
+              return prev.map(b => b.date === newBias.date ? newBias : b);
+          }
+          return [...prev, newBias];
+      });
+  };
 
   if (error) {
     return (
@@ -76,6 +87,8 @@ export default function AnalyticsPage() {
     winLossBySetupData,
     weeklyPnlData,
     profile,
+    dailyBias,
+    onUpdateBias: handleUpdateBias,
   };
 
   return (

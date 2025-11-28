@@ -33,13 +33,14 @@ import Tour, { TourHandle } from '@/components/tour/Tour';
 import { dashboardTourSteps } from '@/lib/tour-steps';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import SessionClock from '@/components/SessionClock';
 
 const StatCard = ({
   title,
   value,
   icon,
   subtext,
-  valueColor = 'text-foreground',
+  valueColor,
 }: {
   title: string;
   value: string;
@@ -52,7 +53,7 @@ const StatCard = ({
       <span className="font-semibold">{title}</span>
       {icon}
     </div>
-    <p className={`text-4xl font-bold ${valueColor}`}>{value}</p>
+    <p className={`text-4xl font-bold ${valueColor || 'text-foreground'}`}>{value}</p>
     {subtext && (
       <p className="text-sm text-muted-foreground/80 mt-1 font-medium">{subtext}</p>
     )}
@@ -218,7 +219,11 @@ export default function Home() {
       <Tour ref={tourRef} steps={dashboardTourSteps} tourFlag="hasCompletedDashboardTour" />
       {isLoading ? <ReloadIcon className="mx-auto my-12 h-10 w-10 animate-spin text-primary" /> : (
         <div className="space-y-6 md:space-y-10">
-          <div className="flex justify-end">
+          <div className="flex justify-between items-center">
+             <div>
+                <h1 className="text-3xl font-bold tracking-tight">Trading Dashboard</h1>
+                <p className="text-muted-foreground">An overview of your trading performance and insights.</p>
+             </div>
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -248,14 +253,14 @@ export default function Home() {
               </p>
             </div>
           </Card>
-
+          
           {keyInsights.length > 0 && (
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="item-1" className="border-none">
                 <Card>
                     <AccordionTrigger className="w-full p-4 md:p-6 hover:no-underline">
                         <div className="flex items-center space-x-4">
-                            <div className="bg-amber-500 text-white p-3 rounded-xl shadow-lg">
+                            <div className="bg-accent text-white p-3 rounded-xl shadow-lg">
                             <TriangleUpIcon className="h-5 w-5 md:h-6 md:w-6" />
                             </div>
                             <div>
@@ -277,6 +282,7 @@ export default function Home() {
               </AccordionItem>
             </Accordion>
           )}
+          <SessionClock isDarkMode={theme === 'dark'} />
           <div className="md:hidden">
             <Carousel opts={{ loop: true }}>
               <CarouselContent>
@@ -290,26 +296,6 @@ export default function Home() {
           <div className="hidden md:block">
             <section className="mb-12">
               <TradingAchievements trades={trades} profile={profile} isLoading={false} />
-            </section>
-
-            <section className="mb-12">
-              <h3 className="text-2xl font-semibold mb-6 text-foreground">
-                Market Information
-              </h3>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <Card>
-                  <CardHeader><CardTitle>Economic Calendar</CardTitle></CardHeader>
-                  <CardContent className="h-[550px]">
-                    <EconomicCalendarWidget theme={theme} />
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader><CardTitle>Top Stories</CardTitle></CardHeader>
-                  <CardContent>
-                    <NewsWidget theme={theme} />
-                  </CardContent>
-                </Card>
-              </div>
             </section>
           </div>
 
@@ -375,6 +361,28 @@ export default function Home() {
                 </div>
             </div>
           </section>
+          
+          <div className="hidden md:block">
+            <section className="mb-12">
+              <h3 className="text-2xl font-semibold mb-6 text-foreground">
+                Market Information
+              </h3>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <Card>
+                  <CardHeader><CardTitle>Economic Calendar</CardTitle></CardHeader>
+                  <CardContent className="h-[550px]">
+                    <EconomicCalendarWidget theme={theme} />
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader><CardTitle>Top Stories</CardTitle></CardHeader>
+                  <CardContent>
+                    <NewsWidget theme={theme} />
+                  </CardContent>
+                </Card>
+              </div>
+            </section>
+          </div>
         </div>
       )}
     </>

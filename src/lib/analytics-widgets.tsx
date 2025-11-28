@@ -1,5 +1,3 @@
-
-
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import EquityChart from '@/components/analytics/EquityChart';
@@ -22,6 +20,7 @@ import WinLossBySetupLineChart from '@/components/analytics/WinLossBySetupLineCh
 import { Button } from '@/components/ui/button';
 import { BarChart2, LineChart } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { DailyBiasWidget } from '@/components/DailyBiasWidget';
 
 // Define a type for the widget configuration
 export type AnalyticsWidgetConfig = {
@@ -212,5 +211,12 @@ export const ANALYTICS_WIDGET_MAP: { [key: string]: AnalyticsWidgetConfig } = {
       </CardContent>
     ),
     defaultLayout: { w: 12, h: 10, x: 0, y: 58, minW: 6, minH: 8 },
+  },
+  'daily-bias-heatmap': {
+    id: 'daily-bias-heatmap',
+    title: 'Daily Bias Heatmap',
+    description: 'Track your daily directional bias for the last 7 days.',
+    component: DailyBiasWidget,
+    defaultLayout: { w: 6, h: 6, x: 0, y: 68, minW: 4, minH: 6 },
   },
 };

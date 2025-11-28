@@ -27,7 +27,7 @@ import { Trash2, Lock, Unlock } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import NoDataMessage from '@/components/ui/no-data-message';
-import { UserProfile, Trade, PerformanceMetrics } from '@/lib/types';
+import { UserProfile, Trade, PerformanceMetrics, DailyBias } from '@/lib/types';
 import { Layout } from 'react-grid-layout';
 import { getFirestore } from 'firebase/firestore';
 import { getApps } from 'firebase/app';
@@ -50,6 +50,8 @@ interface CustomizableAnalyticsDashboardProps {
   performanceByPairData: Array<{ symbol: string; profit: number; loss: number; net: number; }>;
   winLossBySetupData: Array<{ name: string; wins: number; losses: number; trades: Trade[] }>;
   weeklyPnlData: Array<{ name: string; pnl: number; drawdown: number; trades: Trade[] }>;
+  dailyBias: DailyBias[];
+  onUpdateBias: (bias: DailyBias) => void;
 }
 
 const CustomizableAnalyticsDashboard: React.FC<CustomizableAnalyticsDashboardProps> = ({
@@ -64,6 +66,8 @@ const CustomizableAnalyticsDashboard: React.FC<CustomizableAnalyticsDashboardPro
   performanceByPairData,
   winLossBySetupData,
   weeklyPnlData,
+  dailyBias,
+  onUpdateBias,
 }) => {
   const { profile, setProfile } = useUserDataStore();
   const [isEditMode, setIsEditMode] = useState(false);
@@ -338,6 +342,8 @@ const CustomizableAnalyticsDashboard: React.FC<CustomizableAnalyticsDashboardPro
             weeklyPnlData,
             profile,
             NoDataMessage,
+            dailyBias,
+            onUpdateBias,
           };
 
           return (

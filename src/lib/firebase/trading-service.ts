@@ -34,10 +34,8 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   Trade,
   UserProfile,
-  Goal,
   Note,
   tradeSchema,
-  goalSchema,
   noteSchema,
   feedbackSchema,
   Feedback,
@@ -77,13 +75,7 @@ export const getAllUsersQuery = (firestore: any): Query<UserProfile> | null => {
     return query(collection(firestore, 'users')).withConverter(userProfileConverter);
 };
 
-export const getUserGoalsQuery = (
-  firestore: any,
-  userId: string
-): Query<Goal> | null => {
-  if (!firestore) return null;
-  return query(collection(firestore, 'users', userId, 'goals')).withConverter(goalConverter);
-};
+
 
 export const getUserNotesQuery = (
   firestore: any,
@@ -130,39 +122,7 @@ export const deleteTrade = async (
   await deleteDoc(tradeRef);
 };
 
-export const createGoal = async (
-  firestore: any,
-  userId: string,
-  goalData: Omit<Goal, 'id'>
-): Promise<string> => {
-  const validatedGoal = goalSchema.parse(goalData as any);
-  const goalsCollection = collection(firestore, 'users', userId, 'goals');
-  const docRef = await addDoc(goalsCollection, {
-      ...validatedGoal,
-      createdAt: serverTimestamp(),
-      updatedAt: serverTimestamp(),
-  });
-  return docRef.id;
-};
 
-export const updateGoal = async (
-  firestore: any,
-  userId: string,
-  goalId: string,
-  goalData: Partial<Goal>
-): Promise<void> => {
-  const goalRef = doc(firestore, 'users', userId, 'goals', goalId);
-  await updateDoc(goalRef, { ...goalData, updatedAt: serverTimestamp() });
-};
-
-export const deleteGoal = async (
-  firestore: any,
-  userId: string,
-  goalId: string
-): Promise<void> => {
-  const goalRef = doc(firestore, 'users', userId, 'goals', goalId);
-  await deleteDoc(goalRef);
-};
 
 export const createNote = async (
   firestore: any,

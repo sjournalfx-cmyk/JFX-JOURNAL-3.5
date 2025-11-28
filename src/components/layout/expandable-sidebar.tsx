@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import React, { useMemo } from 'react';
@@ -15,12 +14,11 @@ import {
   ClipboardIcon,
   Pencil1Icon,
   StarIcon,
-  CalendarIcon,
   ExitIcon,
   ChevronLeftIcon,
   GearIcon,
 } from '@radix-ui/react-icons';
-import { Shield as ShieldIcon, CreditCard, Sparkles, User, Bug, Table, LinkIcon } from 'lucide-react';
+import { Shield as ShieldIcon, CreditCard, Sparkles, User, Bug, Table, LinkIcon, Calculator } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -31,7 +29,6 @@ import { getUserProfileDocRef } from '@/lib/firebase/trading-service';
 import { UserProfile } from '@/lib/types';
 import { logout } from '@/lib/firebase/auth-service';
 import { useToast } from '@/hooks/use-toast';
-
 
 interface ExpandableSidebarProps {
   isExpanded: boolean;
@@ -49,19 +46,19 @@ export default function ExpandableSidebar({ isExpanded, setIsExpanded, pathname 
     const isAdmin = useMemo(() => user?.uid === process.env.NEXT_PUBLIC_ADMIN_UID, [user]);
 
     const menuItems = useMemo(() => [
-        { href: '/', icon: DashboardIcon, label: 'Overview' },
-        { href: '/log-trade', icon: PlusCircledIcon, label: 'Log Trade' },
-        { href: '/trade-history', icon: CounterClockwiseClockIcon, label: 'Trade History' },
-        { href: '/analytics', icon: BarChartIcon, label: 'Analytics' },
-        { href: '/charts', icon: MixerHorizontalIcon, label: 'Charts', plan: 'pro' },
-        { href: '/ai-insights', icon: ChatBubbleIcon, label: 'AI Insights', plan: 'premium' },
-        { href: '/notes-rules', icon: ClipboardIcon, label: 'Notes & Rules' },
-        { href: '/tables', icon: Table, label: 'Tables' },
-        { href: '/annotate', icon: Pencil1Icon, label: 'Annotate' },
-        { href: '/discipline', icon: ShieldIcon, label: 'Discipline', plan: 'pro' },
-        { href: '/goals-targets', icon: StarIcon, label: 'Goals & Targets', plan: 'pro' },
-        { href: '/calendar', icon: CalendarIcon, label: 'Trade Calendar' },
-        { href: '/ctrader', icon: LinkIcon, label: 'Connect to cTrader' },
+        { id: 'overview', href: '/', icon: DashboardIcon, label: 'Overview' },
+        { id: 'log-trade', href: '/log-trade', icon: PlusCircledIcon, label: 'Log Trade' },
+        { id: 'trade-history', href: '/trade-history', icon: CounterClockwiseClockIcon, label: 'Trade History' },
+        { id: 'analytics', href: '/analytics', icon: BarChartIcon, label: 'Analytics' },
+        { id: 'charts', href: '/charts', icon: MixerHorizontalIcon, label: 'Charts', plan: 'pro' },
+        { id: 'ai-insights', href: '/ai-insights', icon: ChatBubbleIcon, label: 'AI Insights', plan: 'premium' },
+        { id: 'notes-rules', href: '/notes-rules', icon: ClipboardIcon, label: 'Notes & Rules' },
+        { id: 'tables', href: '/tables-diagrams', icon: Table, label: 'Tables' },
+        { id: 'annotate', href: '/annotate', icon: Pencil1Icon, label: 'Annotate' },
+        { id: 'discipline', href: '/discipline', icon: ShieldIcon, label: 'Discipline', plan: 'pro' },
+        { id: 'goals-targets', href: '/goals-targets', icon: StarIcon, label: 'Goals & Targets', plan: 'pro' },
+        { id: 'calculators', href: '/calculators', icon: Calculator, label: 'Calculators' },
+        { id: 'ctrader', href: '/ctrader', icon: LinkIcon, label: 'Connect to cTrader' },
     ], []);
 
     const accessibleMenuItems = useMemo(() => {
@@ -79,7 +76,7 @@ export default function ExpandableSidebar({ isExpanded, setIsExpanded, pathname 
 
 
     const NavItem = ({ item }: { item: typeof menuItems[0] }) => {
-      const isActive = item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
+      const isActive = item.href === '/' ? pathname === '/' : (item.href ? pathname.startsWith(item.href) : false);
     
       const linkContent = (
         <div
@@ -155,7 +152,7 @@ export default function ExpandableSidebar({ isExpanded, setIsExpanded, pathname 
         <ScrollArea className="flex-1 mt-4">
           <nav className="px-4">
             <ul className="space-y-1.5">
-              {accessibleMenuItems.map((item, index) => <NavItem key={index} item={item} />)}
+              {accessibleMenuItems.map((item) => <NavItem key={item.id} item={item} />)}
             </ul>
           </nav>
         </ScrollArea>

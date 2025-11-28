@@ -1,119 +1,78 @@
-
-'use client';
-import React, { useEffect, useRef, memo, useCallback } from 'react';
-import { ThemeType } from './ThemeSelector';
+import React, { useEffect, useRef, memo } from 'react';
 
 interface TradingViewWidgetProps {
-  theme: ThemeType;
+  symbol?: string;
+  theme?: 'light' | 'dark';
+  interval?: string;
+  autosize?: boolean;
 }
 
-function TradingViewWidget({ theme }: TradingViewWidgetProps) {
+function TradingViewWidget({
+  symbol = "IG:NASDAQ",
+  theme = "dark",
+  interval = "240",
+  autosize = true
+}: TradingViewWidgetProps) {
   const container = useRef<HTMLDivElement>(null);
 
-  const isDark = theme === 'dark' || theme === 'ocean-deep' || theme === 'solar-flare' || theme === 'high-contrast';
-  const colorTheme = isDark ? "dark" : "light";
-
-  const getBackgroundColor = useCallback(() => {
-    switch (theme) {
-      case 'ocean-deep':
-        return '#141E30';
-      case 'solar-flare':
-        return '#0A0A0A';
-      case 'high-contrast':
-        return '#000000';
-      case 'dark':
-        return '#131722';
-      default:
-        return '#FFFFFF';
-    }
-  }, [theme]);
-
-  const getGridColor = useCallback(() => {
-    switch (theme) {
-      case 'ocean-deep':
-        return 'rgba(68, 103, 153, 0.2)';
-      case 'solar-flare':
-        return 'rgba(255, 179, 0, 0.1)';
-      case 'high-contrast':
-        return 'rgba(255, 255, 255, 0.3)';
-      case 'dark':
-        return "rgba(255, 255, 255, 0.06)";
-      default:
-        return "rgba(46, 46, 46, 0.06)";
-    }
-  }, [theme]);
-
   useEffect(() => {
-    const currentContainer = container.current;
-    if (!currentContainer) {
-      return;
+    if (!container.current) return;
+
+    // Clear previous widget if it exists to allow updates
+    if (container.current.childElementCount > 0) {
+      container.current.innerHTML = '';
     }
 
     const script = document.createElement("script");
     script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
     script.type = "text/javascript";
     script.async = true;
-    script.innerHTML = JSON.stringify({
-        "allow_symbol_change": true,
-        "calendar": false,
-        "details": true,
-        "hide_side_toolbar": false,
-        "hide_top_toolbar": false,
-        "hide_legend": false,
-        "hide_volume": true,
-        "hotlist": false,
-        "interval": "240",
-        "locale": "en",
-        "save_image": true,
-        "style": "1",
-        "symbol": "TICKMILL:EURUSD",
-        "theme": colorTheme,
-        "timezone": "Africa/Johannesburg",
-        "backgroundColor": getBackgroundColor(),
-        "gridColor": getGridColor(),
-        "watchlist": [
-          "FX:GBPUSD",
-          "FX:USDJPY",
-          "OANDA:GBPJPY",
-          "OANDA:AUDUSD",
-          "OANDA:USDCAD",
-          "OANDA:NZDUSD",
-          "BITSTAMP:BTCUSD",
-          "BITSTAMP:ETHUSD",
-          "SP:SPX",
-          "TVC:VIX",
-          "PEPPERSTONE:NAS100",
-          "TVC:DJI",
-          "FOREXCOM:GER40",
-          "OANDA:XAUUSD"
-        ],
-        "withdateranges": true,
-        "compareSymbols": [],
-        "studies": [],
-        "autosize": true,
-        "load_last_chart": true,
-        "enabled_features": ["study_templates", "drawings_toolbar"]
-      });
 
-    // Clear previous widget before appending a new one
-    while (currentContainer.firstChild) {
-        currentContainer.removeChild(currentContainer.firstChild);
-    }
-    currentContainer.appendChild(script);
-
-    return () => {
-        if (currentContainer) {
-            while (currentContainer.firstChild) {
-                currentContainer.removeChild(currentContainer.firstChild);
-            }
-        }
+    const widgetConfig = {
+      "allow_symbol_change": true,
+      "calendar": false,
+      "details": false,
+      "hide_side_toolbar": false,
+      "hide_top_toolbar": false,
+      "hide_legend": false,
+      "hide_volume": true, // Volume hidden as requested
+      "hotlist": false,
+      "interval": interval,
+      "locale": "en",
+      "save_image": true,
+      "enable_publishing": false,
+      "style": "1",
+      "symbol": symbol,
+      "theme": theme,
+      "timezone": "Etc/UTC",
+      "backgroundColor": theme === 'dark' ? "#09090b" : "#ffffff",
+      "gridColor": theme === 'dark' ? "rgba(242, 242, 242, 0.06)" : "rgba(0, 0, 0, 0.06)",
+      "withdateranges": true,
+      "show_popup_button": true,
+      "popup_height": "650",
+      "popup_width": "1000",
+      "autosize": autosize
     };
-  }, [theme, colorTheme, getBackgroundColor, getGridColor]);
+
+    script.innerHTML = JSON.stringify(widgetConfig);
+
+    const widgetContainer = document.createElement('div');
+    widgetContainer.className = "tradingview-widget-container__widget";
+    widgetContainer.style.height = "calc(100% - 32px)";
+    widgetContainer.style.width = "100%";
+
+    const copyright = document.createElement('div');
+    copyright.className = "tradingview-widget-copyright";
+    copyright.innerHTML = `<a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank"><span class="blue-text">Chart by TradingView</span></a>`;
+    
+    container.current.appendChild(widgetContainer);
+    container.current.appendChild(copyright);
+    container.current.appendChild(script);
+
+  }, [symbol, theme, interval, autosize]);
 
   return (
-    <div className="tradingview-widget-container" style={{ height: "100%", width: "100%" }}>
-      <div ref={container} className="tradingview-widget-container__widget" style={{ height: "calc(100% - 32px)", width: "100%" }}></div>
-    </div>
+    <div className="tradingview-widget-container" ref={container} style={{ height: "100%", width: "100%" }} />
   );
 }
 

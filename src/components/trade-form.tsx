@@ -72,10 +72,11 @@ const defaultValues = {
   beforeScreenshotUrl: null,
   afterScreenshotUrl: null,
   tradingMistake: "",
+  tradingSession: undefined,
 };
 
 const stepFields: string[][] = [
-    ['currencyPair', 'dateTime'],
+    ['currencyPair', 'dateTime', 'tradingSession'],
     ['direction', 'entryPrice', 'exitPrice', 'outcome', 'pnl'],
     ['positionSize', 'stopLoss', 'takeProfit', 'tradingStrategy'],
     ['mindset', 'adherence', 'starRating', 'entryComment', 'exitComment', 'detailedNotes', 'deviationExplanation', 'linkedRules', 'tags', 'voiceMemoUrl', 'tradingMistake'],
@@ -435,6 +436,29 @@ export function TradeForm({ trade, onSave, onCancel, onValuesChange, userProfile
                         <FormMessage />
                     </FormItem>
                 )}/>
+                 <FormField
+                  control={form.control}
+                  name="tradingSession"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Trading Session</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select trading session" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="London">London</SelectItem>
+                          <SelectItem value="New York">New York</SelectItem>
+                          <SelectItem value="Tokyo">Tokyo</SelectItem>
+                          <SelectItem value="Sydney">Sydney</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
             </CardContent>
           </Card>

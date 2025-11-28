@@ -35,6 +35,7 @@ const secondaryNavItems = [
     { href: '/goals-targets', icon: StarIcon, label: 'Goals' },
     { href: '/calendar', icon: CalendarIcon, label: 'Calendar' },
     { href: '/notes-rules', icon: ClipboardIcon, label: 'Notes' },
+    { href: '/tables-diagrams', icon: Table, label: 'Tables' },
     { href: '/ctrader', icon: LinkIcon, label: 'cTrader' },
 ];
 

@@ -6,10 +6,10 @@ import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { MixerHorizontalIcon, SunIcon, MoonIcon, LightningBoltIcon, ActivityLogIcon as WaveIcon, Half2Icon } from '@radix-ui/react-icons';
 import { cn } from '@/lib/utils';
-import { UserProfile } from '@/lib/types';
+import { UserProfile, ThemeType } from '@/lib/types';
 import { Lock } from 'lucide-react';
 
-export type ThemeType = 'light' | 'dark' | 'solar-flare' | 'ocean-deep' | 'high-contrast';
+
 
 interface ThemeSelectorProps {
   currentTheme: ThemeType;
